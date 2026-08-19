@@ -5,6 +5,9 @@ on:
   push:
     branches:
       - tmp-tech20-v26-baseline-20260819
+  pull_request:
+    branches:
+      - main
 
 jobs:
   baseline:
