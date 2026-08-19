@@ -1,0 +1,35 @@
+name: TECH20 v2.6 Baseline
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - tmp-tech20-v26-baseline-20260819
+
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && pip install numpy pandas tabulate
+      - name: Run TECH20 v2.6 baseline
+        run: python benchmark/run_tech20_baseline.py
+      - name: Show report
+        if: always()
+        run: |
+          if [ -f benchmark/output/TECH20_V26_BASELINE_REPORT.md ]; then
+            cat benchmark/output/TECH20_V26_BASELINE_REPORT.md
+          fi
+      - name: Upload baseline artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: TECH20-v2.6-Baseline
+          path: benchmark/output/
+          if-no-files-found: error
+          retention-days: 7
